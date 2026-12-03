@@ -1,0 +1,14 @@
+id,date,tool,source_or_url,query_or_action,results_returned,decision,reason,criterion_ref
+S1,2026-11-18,web_search (standard),open web (arXiv/LKML/mirrors),learned page cache eviction eBPF workload shift generalization,8,"Include: arXiv:2605.26168 (LearnedCache); arXiv:2502.02750 (cache_ext precursor); LKML reclaim_ext thread 27 Mar 2026; arXiv:2512.22995 (survey)","Primary or primary-hosted records on page-cache learning or closest survey","I1,I4,I5"
+S1,2026-11-18,web_search (standard),chatpaper.com; emergentmind.com; deeppaper.ai; awesomepapers.io,same as above,4,"Exclude as evidence","Secondary mirrors of arXiv abstracts; used only to locate the primary record","X3"
+S2,2026-11-18,web_fetch,https://arxiv.org/html/2605.26168,full-text read of LearnedCache v2 (30 Jul 2026),1,"Include (E4)","Full text read: Sec 3-5; title and abstract differ from v1; used to fill matrix row and test G1","I1,I5"
+S3,2026-11-18,web_search (standard),open web,learned cache eviction distribution shift frozen model robustness workload change,8,"Include as context: S4-FIFO (arXiv:2608.27975; OSDI'26 page); SCION (arXiv:2605.01055); HR-Cache (arXiv:2402.02795); LHR (NSF PAR 10320257)","User-space/CDN learned caches addressing robustness or drift; narrow G1 to the page cache","I1,I5"
+S3,2026-11-18,web_search (standard),open web,same as above,4,"Exclude","LLM KV-cache, learned index, test-time adaptation: not cache replacement in the OS/storage sense","X2"
+S4,2026-11-18,web_search (extended),open web (USENIX ATC25; arXiv),Linux page cache eviction machine learning eBPF 2026 MGLRU phase change,8,"Include: PageFlex (USENIX ATC'25 PDF) as eBPF paging-policy work with a phase-change test (heuristic switch LRU->MRU); cache_ext arXiv text on MGLRU","Kernel-level phase-change evidence for non-learned policy; MGLRU default-status statement","I1,I3"
+S4,2026-11-18,web_search (extended),pith.science; researchgate.net; xTier reference list,same as above,3,"Exclude as evidence; note as leads","Secondary reviews. Leads to verify: 3L-Cache, TierBPF (arXiv:2604.12300, tiered-memory admission: likely X2)","X2,X3"
+S5,2026-11-18,web_fetch,https://docs.kernel.org/mm/multigen_lru.html,read MGLRU kernel documentation,1,"Include (E5)","Page calls MGLRU an alternative LRU implementation; it does not state it is the default","I3"
+
+# LIMITS OF THIS LOG
+# 1. Tool is a general web search returning top results, not a database export (no ACM DL / IEEE Xplore / Scholar hit counts).
+# 2. Original Table-1 queries (30 Oct 2026) were not re-run in full here; only S1-S5. Remaining queries must be run by the authors in the real databases and appended.
+# 3. No PRISMA counts are claimed.

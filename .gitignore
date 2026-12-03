@@ -1,0 +1,7 @@
+sim
+bench
+__pycache__/
+*.pyc
+/tmp/
+*.dmp
+.DS_Store
